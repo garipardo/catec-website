@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+
+<!-- Error del Servidor -->
+<section class="hero" style="min-height: 80vh; background: var(--gradient);">
+    <div class="container">
+        <div class="hero-content">
+            <div style="font-size: 8rem; margin-bottom: 2rem;">500</div>
+            <h1>Error del Servidor</h1>
+            <p>Estamos experimentando dificultades técnicas. Por favor intenta nuevamente más tarde.</p>
+            
+            <div class="hero-buttons">
+                <a href="/" class="btn btn-large">
+                    <i class="fas fa-home"></i>
+                    Volver al Inicio
+                </a>
+                <a href="javascript:location.reload()" class="btn btn-outline btn-large">
+                    <i class="fas fa-redo"></i>
+                    Recargar Página
+                </a>
+                <a href="/contacto" class="btn btn-secondary btn-large">
+                    <i class="fas fa-headset"></i>
+                    Reportar Problema
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,135 @@
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Información de Contacto -->
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span><%= data.universityInfo.location %></span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span><%= data.contact.phone %></span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span><%= data.contact.email %></span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Lunes a Viernes: 8:00 AM - 6:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enlaces Rápidos -->
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="/"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                        <li><a href="/carreras"><i class="fas fa-chevron-right"></i> Carreras</a></li>
+                        <li><a href="/inscripciones"><i class="fas fa-chevron-right"></i> Inscripciones</a></li>
+                        <li><a href="/horarios"><i class="fas fa-chevron-right"></i> Horarios</a></li>
+                        <li><a href="/flyers"><i class="fas fa-chevron-right"></i> Flyers</a></li>
+                        <li><a href="/nosotros"><i class="fas fa-chevron-right"></i> Sobre Nosotros</a></li>
+                    </ul>
+                </div>
+
+                <!-- Carreras -->
+                <div class="footer-section">
+                    <h3>Carreras</h3>
+                    <ul>
+                        <% data.careers.forEach(career => { %>
+                        <li>
+                            <a href="/carrera/<%= career.id %>">
+                                <i class="fas fa-chevron-right"></i>
+                                <%= career.shortName %>
+                            </a>
+                        </li>
+                        <% }); %>
+                    </ul>
+                </div>
+
+                <!-- Redes Sociales y Newsletter -->
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="newsletter">
+                        <p style="color: #CBD5E1; margin-bottom: 1rem;">Suscríbete para recibir información</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Tu email" required style="flex: 1; padding: 0.75rem; border: none; border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: white;">
+                            <button type="submit" style="padding: 0.75rem 1rem; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer;">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Línea inferior -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 Instituto tecnico catec. Todos los derechos reservados.</p>
+                <p>Formando líderes para un futuro mejor</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Scroll to Top -->
+    <button id="scrollToTop" class="scroll-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="/js/main.js"></script>
+    
+    <style>
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .newsletter-form input::placeholder {
+            color: #94A3B8;
+        }
+        
+        .newsletter-form button:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</body>
+</html>

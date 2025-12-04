@@ -1,0 +1,192 @@
+<%- include('../partials/header') %>
+
+<!-- Hero Nosotros -->
+<section class="hero" style="min-height: 60vh; background: var(--gradient);">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Sobre Nosotros</h1>
+            <p>Más de 35 años de excelencia educativa formando los líderes del mañana</p>
+        </div>
+    </div>
+</section>
+
+<!-- Historia y Misión -->
+<section class="careers-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Nuestra <span class="text-primary">Historia</span></h2>
+            <p>Una tradición de excelencia educativa desde 1985</p>
+        </div>
+
+        <div class="careers-grid">
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3>Nuestros Inicios</h3>
+                <p>Fundada en 1985 con la visión de transformar la educación superior en la región. Comenzamos con 3 carreras y 150 estudiantes, con el compromiso de ofrecer educación de calidad accesible para todos.</p>
+                <p>A lo largo de los años, hemos crecido hasta convertirnos en una institución de referencia, manteniendo siempre nuestros valores fundamentales de excelencia, integridad y compromiso social.</p>
+            </div>
+
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Crecimiento y Expansión</h3>
+                <p>De una pequeña institución a un referente educativo regional. Hoy contamos con más de 25 programas académicos, instalaciones de vanguardia y una comunidad de más de 15,000 egresados exitosos.</p>
+                <p>Nuestra expansión incluye modernos laboratorios, biblioteca digital, centros de investigación y convenios internacionales que enriquecen la experiencia educativa de nuestros estudiantes.</p>
+            </div>
+        </div>
+
+        <!-- Misión y Visión -->
+        <div class="careers-grid mt-2">
+            <div class="career-card">
+                <div class="career-icon" style="color: var(--primary);">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>Misión</h3>
+                <p><%= data.universityInfo.mission %></p>
+                <ul class="career-highlights">
+                    <li>Formación integral con valores éticos</li>
+                    <li>Excelencia académica comprobada</li>
+                    <li>Compromiso con el desarrollo social</li>
+                    <li>Innovación educativa constante</li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <div class="career-icon" style="color: var(--secondary);">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3>Visión</h3>
+                <p><%= data.universityInfo.vision %></p>
+                <ul class="career-highlights">
+                    <li>Liderazgo en educación superior</li>
+                    <li>Reconocimiento internacional</li>
+                    <li>Innovación e investigación</li>
+                    <li>Contribución al desarrollo sostenible</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Valores Institucionales -->
+<section class="careers-section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Nuestros <span class="text-primary">Valores</span></h2>
+            <p>Principios que guían nuestra institución y comunidad educativa</p>
+        </div>
+
+        <div class="careers-grid">
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h3>Excelencia</h3>
+                <p>Buscamos la más alta calidad en todos nuestros programas educativos, servicios y procesos institucionales.</p>
+                <ul class="career-highlights">
+                    <li>Estándares académicos elevados</li>
+                    <li>Mejora continua</li>
+                    <li>Profesionalismo</li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Integridad</h3>
+                <p>Actuamos con honestidad, transparencia y ética en todas nuestras relaciones y procesos institucionales.</p>
+                <ul class="career-highlights">
+                    <li>Transparencia institucional</li>
+                    <li>Conducta ética</li>
+                    <li>Responsabilidad social</li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Compromiso Social</h3>
+                <p>Contribuimos activamente al desarrollo de nuestra comunidad y al bienestar de la sociedad en general.</p>
+                <ul class="career-highlights">
+                    <li>Responsabilidad social universitaria</li>
+                    <li>Vinculación comunitaria</li>
+                    <li>Desarrollo sostenible</li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Innovación</h3>
+                <p>Fomentamos la creatividad, la investigación y la adaptación a los cambios del entorno global.</p>
+                <ul class="career-highlights">
+                    <li>Investigación aplicada</li>
+                    <li>Tecnología educativa</li>
+                    <li>Pensamiento crítico</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Logros y Reconocimientos -->
+<section class="careers-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Logros y <span class="text-primary">Reconocimientos</span></h2>
+            <p>Testimonios de nuestra trayectoria de excelencia educativa</p>
+        </div>
+
+        <div class="careers-grid">
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>Acreditaciones</h3>
+                <p>Reconocimientos que avalan la calidad de nuestros programas educativos.</p>
+                <ul class="career-highlights">
+                    <li>Acreditación Nacional de Calidad Educativa</li>
+                    <li>Certificación ISO 9001:2015</li>
+                    <li>Miembro de la Red Internacional de Universidades</li>
+                    <li>Reconocimiento por Excelencia Académica</li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Indicadores de Calidad</h3>
+                <p>Métricas que demuestran nuestro compromiso con la excelencia educativa.</p>
+                <ul class="career-highlights">
+                    <li>94% de empleabilidad de egresados</li>
+                    <li>96% de satisfacción estudiantil</li>
+                    <li>85% de retención estudiantil</li>
+                    <li>+50 convenios internacionales</li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3>Premios y Distinciones</h3>
+                <p>Reconocimientos a nuestra labor educativa e investigativa.</p>
+                <ul class="career-highlights">
+                    <li>Premio a la Innovación Educativa 2023</li>
+                    <li>Mejor Universidad en Investigación Aplicada</li>
+                    <li>Reconocimiento a la Responsabilidad Social</li>
+                    <li>Premio a la Excelencia Docente</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>

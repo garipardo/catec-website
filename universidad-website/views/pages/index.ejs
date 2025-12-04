@@ -1,0 +1,309 @@
+<%- include('../partials/header') %>
+
+<!-- Hero Section -->
+<section class="hero" id="inicio">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+                Institución Acreditada de Excelencia
+            </div>
+            
+            <h1>Forma Tu Futuro en el <span style="background: linear-gradient(135deg, #FFFFFF 0%, #F0F0F0 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Instituto Tecnico Catec</span></h1>
+            
+            <p>Más de 38 años formando profesionales exitosos con educación de calidad, valores éticos y visión global. Únete a nuestra comunidad de más de 15,000 egresados.</p>
+            
+            <div class="hero-buttons">
+                <a href="#carreras" class="btn btn-large">
+                    <i class="fas fa-search"></i>
+                    Ver Carreras
+                </a>
+                <a href="/inscripciones" class="btn btn-outline btn-large">
+                    <i class="fas fa-user-plus"></i>
+                    Inscribirse Ahora
+                </a>
+                <a href="#nosotros" class="btn btn-secondary btn-large">
+                    <i class="fas fa-play-circle"></i>
+                    Conocer Más
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number" data-count="<%= data.stats.students %>">0</span>
+                <span class="stat-label">Estudiantes Activos</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-count="<%= data.stats.graduates %>">0</span>
+                <span class="stat-label">Egresados Exitosos</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-count="<%= data.stats.employment %>">0</span>
+                <span class="stat-label">% Empleabilidad</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-count="<%= data.stats.programs %>">0</span>
+                <span class="stat-label">Programas Académicos</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Carreras Destacadas -->
+<section class="careers-section" id="carreras">
+    <div class="container">
+        <div class="section-header">
+            <h2>Nuestras <span class="text-primary">Carreras Tecnicas</span></h2>
+            <p>Programas académicos de vanguardia diseñados para el éxito profesional en el mundo actual</p>
+        </div>
+        
+        <div class="careers-grid">
+            <% data.careers.forEach(career => { %>
+            <div class="career-card" data-career-id="<%= career.id %>">
+                <div class="career-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                
+                <h3><%= career.name %></h3>
+                <p class="description"><%= career.description %></p>
+                
+                <div class="career-meta">
+                    <div class="career-duration">
+                        <i class="fas fa-clock"></i>
+                        <%= career.duration %>
+                    </div>
+                    <div class="career-vacancies">
+                        <i class="fas fa-users"></i>
+                        <%= career.vacancies %> vacantes
+                    </div>
+                </div>
+                
+                <ul class="career-highlights">
+                    <% career.highlights.slice(0, 3).forEach(highlight => { %>
+                    <li><%= highlight %></li>
+                    <% }); %>
+                </ul>
+                
+                <div class="career-cost">
+                    <span class="cost-amount">$<%= career.cost.monthly %>/mes</span>
+                    <span class="cost-label">Inscripción: $<%= career.cost.inscription %></span>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <a href="/carrera/<%= career.id %>" class="btn" style="flex: 1;">
+                        <i class="fas fa-info-circle"></i>
+                        Más Info
+                    </a>
+                    <a href="/inscripciones?carrera=<%= career.id %>" class="btn btn-secondary" style="flex: 1;">
+                        <i class="fas fa-edit"></i>
+                        Inscribirse
+                    </a>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+        
+        <div class="text-center mt-2">
+            <a href="/carreras" class="btn btn-large">
+                <i class="fas fa-list"></i>
+                Ver Todas las Carreras
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Sección de Flyers Promocionales -->
+<section class="flyers-section" id="flyers">
+    <div class="container">
+        <div class="section-header">
+            <h2>Material <span style="background: linear-gradient(135deg, #FFFFFF 0%, #F0F0F0 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Promocional</span></h2>
+            <p>Descubre nuestras últimas convocatorias, eventos y oportunidades especiales</p>
+        </div>
+        
+        <div class="flyers-container">
+            <div class="flyers-grid">
+                <% data.flyers.forEach(flyer => { %>
+                <div class="flyer-item">
+                    <div class="flyer-image">
+                        <i class="<%= flyer.icon %> flyer-icon"></i>
+                    </div>
+                    <h3><%= flyer.title %></h3>
+                    <p><%= flyer.description %></p>
+                    <span class="flyer-date"><%= flyer.date %></span>
+                </div>
+                <% }); %>
+                
+                <!-- Espacio para nuevos flyers -->
+                <div class="flyer-item flyer-coming-soon">
+                    <div class="flyer-icon">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <h3>Próximamente</h3>
+                    <p>Nuevos flyers y convocatorias se publicarán aquí</p>
+                    <span class="flyer-date">Muy pronto</span>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="/flyers" class="btn btn-outline btn-large">
+                    <i class="fas fa-images"></i>
+                    Ver Todos los Flyers
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Por Qué Elegirnos -->
+<section class="careers-section bg-white" id="nosotros">
+    <div class="container">
+        <div class="section-header">
+            <h2>¿Por Qué Elegir <span class="text-primary">Instutito Tecnico Catec</span>?</h2>
+            <p>Descubre lo que nos hace diferentes y por qué somos la mejor opción para tu formación profesional</p>
+        </div>
+        
+        <div class="careers-grid">
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>Excelencia Académica</h3>
+                <p>Programas educativos de calidad avalados por organismos nacionales e internacionales. Profesores con amplia experiencia profesional y académica.</p>
+                <ul class="career-highlights">
+                    <li>Acreditación nacional de calidad</li>
+                    <li>Profesores especializados</li>
+                    <li>Plan de estudios actualizado</li>
+                </ul>
+            </div>
+            
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3>Bolsa de Trabajo</h3>
+                <p>Convenios con más de 200 empresas líderes. 94% de nuestros egresados consiguen empleo en los primeros 6 meses después de graduarse.</p>
+                <ul class="career-highlights">
+                    <li>Convenios empresariales</li>
+                    <li>Ferias de empleo anuales</li>
+                    <li>Asesoría profesional</li>
+                </ul>
+            </div>
+            
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <h3>Internacionalización</h3>
+                <p>Programas de intercambio con universidades de todo el mundo. Oportunidades de doble titulación y certificaciones internacionales.</p>
+                <ul class="career-highlights">
+                    <li>Intercambios estudiantiles</li>
+                    <li>Certificaciones globales</li>
+                    <li>Idiomas adicionales</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sección de Inscripción -->
+<section class="inscription-section" id="inscripcion">
+    <div class="container">
+        <div class="inscription-content">
+            <h2>¿Listo para Cambiar Tu Vida?</h2>
+            <p>Inicia tu journey profesional hoy mismo. La Universidad Excelencia te ofrece las herramientas para alcanzar tus metas y construir un futuro exitoso.</p>
+            
+            <div class="hero-buttons">
+                <a href="/inscripciones" class="btn btn-outline btn-large">
+                    <i class="fas fa-edit"></i>
+                    Iniciar Inscripción
+                </a>
+                <a href="/contacto" class="btn btn-secondary btn-large">
+                    <i class="fas fa-comments"></i>
+                    Solicitar Información
+                </a>
+            </div>
+            
+            <div style="margin-top: 2rem; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;"><i class="fas fa-graduation-cap"></i></div>
+                    <div style="font-weight: 600;">Títulos Oficiales</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;"><i class="fas fa-hand-holding-usd"></i></div>
+                    <div style="font-weight: 600;">Becas Disponibles</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;"><i class="fas fa-building"></i></div>
+                    <div style="font-weight: 600;">Instalaciones Modernas</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>
+
+<script>
+// Script específico para la página de inicio
+document.addEventListener('DOMContentLoaded', function() {
+    // Animación especial para hero
+    const heroContent = document.querySelector('.hero-content');
+    if (heroContent) {
+        heroContent.style.opacity = '0';
+        heroContent.style.transform = 'translateY(30px)';
+        
+        setTimeout(() => {
+            heroContent.style.transition = 'opacity 1s ease, transform 1s ease';
+            heroContent.style.opacity = '1';
+            heroContent.style.transform = 'translateY(0)';
+        }, 300);
+    }
+    
+    // Contadores de estadísticas
+    const statNumbers = document.querySelectorAll('.stat-number');
+    let animated = false;
+    
+    function animateStats() {
+        if (animated) return;
+        
+        statNumbers.forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-count'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    stat.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    stat.textContent = Math.floor(current) + '+';
+                }
+            }, 16);
+        });
+        
+        animated = true;
+    }
+    
+    // Observer para animar stats cuando son visibles
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateStats();
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    const statsSection = document.querySelector('.stats-section');
+    if (statsSection) {
+        statsObserver.observe(statsSection);
+    }
+});
+</script>

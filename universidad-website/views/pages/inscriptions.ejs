@@ -1,0 +1,309 @@
+<%- include('../partials/header') %>
+
+<!-- Hero Inscripciones -->
+<section class="hero" style="min-height: 50vh; background: var(--gradient);">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Inscripciones Abiertas 2024</h1>
+            <p>Tu futuro profesional comienza aquí. Únete a la Universidad Excelencia</p>
+        </div>
+    </div>
+</section>
+
+<!-- Proceso de Inscripción -->
+<section class="form-section">
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Formulario de <span class="text-primary">Pre-Inscripción</span></h2>
+                <p>Completa la siguiente información para iniciar tu proceso de admisión</p>
+            </div>
+            
+            <form id="inscriptionForm" method="POST">
+                <div class="form-grid">
+                    <!-- Información Personal -->
+                    <div class="form-group">
+                        <label for="nombre">
+                            <i class="fas fa-user"></i>
+                            Nombres *
+                        </label>
+                        <input type="text" id="nombre" name="nombre" class="form-control" required 
+                               placeholder="Ingresa tus nombres">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="apellido">
+                            <i class="fas fa-user"></i>
+                            Apellidos *
+                        </label>
+                        <input type="text" id="apellido" name="apellido" class="form-control" required 
+                               placeholder="Ingresa tus apellidos">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i>
+                            Correo Electrónico *
+                        </label>
+                        <input type="email" id="email" name="email" class="form-control" required 
+                               placeholder="tu.email@ejemplo.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefono">
+                            <i class="fas fa-phone"></i>
+                            Teléfono *
+                        </label>
+                        <input type="tel" id="telefono" name="telefono" class="form-control" required 
+                               placeholder="+1 (555) 123-4567">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="documento">
+                            <i class="fas fa-id-card"></i>
+                            Número de Documento
+                        </label>
+                        <input type="text" id="documento" name="documento" class="form-control" 
+                               placeholder="DNI, Pasaporte, etc.">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fecha_nacimiento">
+                            <i class="fas fa-birthday-cake"></i>
+                            Fecha de Nacimiento
+                        </label>
+                        <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" class="form-control">
+                    </div>
+                    
+                    <!-- Información Académica -->
+                    <div class="form-group full-width">
+                        <label for="carrera">
+                            <i class="fas fa-graduation-cap"></i>
+                            Carrera de Interés *
+                        </label>
+                        <select id="carrera" name="carrera" class="form-control form-select" required>
+                            <option value="">Selecciona una carrera</option>
+                            <% data.careers.forEach(career => { %>
+                            <option value="<%= career.id %>" 
+                                    <%= typeof careerParam !== 'undefined' && careerParam == career.id ? 'selected' : '' %>>
+                                <%= career.name %>
+                            </option>
+                            <% }); %>
+                            <option value="otro">Otra carrera (especificar en observaciones)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Información de Contacto -->
+                    <div class="form-group full-width">
+                        <label for="direccion">
+                            <i class="fas fa-home"></i>
+                            Dirección Completa
+                        </label>
+                        <input type="text" id="direccion" name="direccion" class="form-control" 
+                               placeholder="Dirección de residencia">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ciudad">
+                            <i class="fas fa-city"></i>
+                            Ciudad
+                        </label>
+                        <input type="text" id="ciudad" name="ciudad" class="form-control" 
+                               placeholder="Ciudad de residencia">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pais">
+                            <i class="fas fa-globe-americas"></i>
+                            País
+                        </label>
+                        <input type="text" id="pais" name="pais" class="form-control" value="México" 
+                               placeholder="País de residencia">
+                    </div>
+                    
+                    <!-- Información Adicional -->
+                    <div class="form-group full-width">
+                        <label for="comentarios">
+                            <i class="fas fa-comment"></i>
+                            Comentarios u Observaciones
+                        </label>
+                        <textarea id="comentarios" name="comentarios" class="form-control" 
+                                  placeholder="Información adicional que consideres importante..." 
+                                  rows="4"></textarea>
+                    </div>
+                    
+                    <!-- Términos y Condiciones -->
+                    <div class="form-group full-width">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <input type="checkbox" id="terminos" name="terminos" required 
+                                   style="margin-top: 0.25rem;">
+                            <label for="terminos" style="font-weight: normal; margin-bottom: 0;">
+                                Acepto los <a href="/terminos" target="_blank">términos y condiciones</a> 
+                                y autorizo el tratamiento de mis datos personales según la 
+                                <a href="/privacidad" target="_blank">política de privacidad</a>.
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Botón de Envío -->
+                <div class="form-group full-width text-center">
+                    <button type="submit" class="btn btn-large" style="min-width: 200px;">
+                        <i class="fas fa-paper-plane"></i>
+                        Enviar Pre-Inscripción
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Información del Proceso -->
+        <div class="careers-grid mt-2">
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Proceso de Admisión</h3>
+                <p>Sigue estos pasos para completar tu admisión exitosamente:</p>
+                <ul class="career-highlights">
+                    <li><strong>Paso 1:</strong> Pre-inscripción en línea</li>
+                    <li><strong>Paso 2:</strong> Entrevista personal</li>
+                    <li><strong>Paso 3:</strong> Presentación de documentación</li>
+                    <li><strong>Paso 4:</strong> Exámenes de ubicación</li>
+                    <li><strong>Paso 5:</strong> Pago de inscripción</li>
+                    <li><strong>Paso 6:</strong> Matrícula oficial</li>
+                </ul>
+            </div>
+            
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>Documentación Requerida</h3>
+                <p>Prepara los siguientes documentos para tu proceso de admisión:</p>
+                <ul class="career-highlights">
+                    <li>Acta de nacimiento original</li>
+                    <li>Certificado de bachillerato</li>
+                    <li>CURP (México) o documento equivalente</li>
+                    <li>4 fotografías tamaño infantil</li>
+                    <li>Comprobante de domicilio</li>
+                    <li>Identificación oficial</li>
+                </ul>
+            </div>
+            
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <h3>¿Necesitas Ayuda?</h3>
+                <p>Nuestro equipo de admisiones está para apoyarte en todo el proceso:</p>
+                <ul class="career-highlights">
+                    <li><i class="fas fa-phone"></i> <%= data.contact.phone %></li>
+                    <li><i class="fas fa-envelope"></i> <%= data.contact.admissionEmail %></li>
+                    <li><i class="fas fa-clock"></i> Lunes a Viernes 8:00 AM - 6:00 PM</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <%= data.contact.address %></li>
+                </ul>
+                <a href="/contacto" class="btn" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-headset"></i>
+                    Contactar Admisiones
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal de Éxito en Inscripción -->
+<div id="inscriptionSuccess" class="modal">
+    <div class="modal-content">
+        <button class="close-modal">&times;</button>
+        
+        <div style="text-align: center; padding: 2rem;">
+            <div style="font-size: 4rem; color: var(--success); margin-bottom: 1rem;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            
+            <h2 style="color: var(--success); margin-bottom: 1rem;">¡Pre-Inscripción Exitosa!</h2>
+            
+            <p style="margin-bottom: 2rem; font-size: 1.1rem;">
+                Tu pre-inscripción ha sido recibida correctamente. 
+                <strong>Número de solicitud: <span id="solicitudNumber"></span></strong>
+            </p>
+            
+            <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; text-align: left; margin-bottom: 2rem;">
+                <h4 style="margin-bottom: 1rem; color: var(--dark);">Próximos Pasos:</h4>
+                <ul id="nextSteps" style="color: var(--text);">
+                    <!-- Se llena dinámicamente -->
+                </ul>
+            </div>
+            
+            <p style="color: var(--text-light); margin-bottom: 2rem;">
+                Recibirás un email de confirmación con toda la información. 
+                Si no lo recibes en 24 horas, por favor contacta a admisiones.
+            </p>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button onclick="closeModal('inscriptionSuccess')" class="btn">
+                    <i class="fas fa-check"></i>
+                    Entendido
+                </button>
+                <a href="/contacto" class="btn btn-secondary">
+                    <i class="fas fa-headset"></i>
+                    Contactar Soporte
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
+
+<script>
+// Script específico para inscripciones
+document.addEventListener('DOMContentLoaded', function() {
+    // Obtener parámetro de carrera de la URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const carreraParam = urlParams.get('carrera');
+    
+    if (carreraParam) {
+        const selectCarrera = document.getElementById('carrera');
+        if (selectCarrera) {
+            selectCarrera.value = carreraParam;
+        }
+    }
+    
+    // Validación adicional para el formulario de inscripción
+    const inscriptionForm = document.getElementById('inscriptionForm');
+    if (inscriptionForm) {
+        // Validar email en tiempo real
+        const emailInput = document.getElementById('email');
+        if (emailInput) {
+            emailInput.addEventListener('blur', function() {
+                const email = this.value;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (email && !emailRegex.test(email)) {
+                    this.style.borderColor = 'var(--primary)';
+                    showNotification('Por favor ingresa un email válido', 'error');
+                } else {
+                    this.style.borderColor = '';
+                }
+            });
+        }
+        
+        // Validar teléfono en tiempo real
+        const telefonoInput = document.getElementById('telefono');
+        if (telefonoInput) {
+            telefonoInput.addEventListener('blur', function() {
+                const telefono = this.value.replace(/\s/g, '');
+                const phoneRegex = /^[\+]?[0-9\s\-\(\)]{10,}$/;
+                
+                if (telefono && !phoneRegex.test(telefono)) {
+                    this.style.borderColor = 'var(--primary)';
+                    showNotification('Por favor ingresa un número de teléfono válido', 'error');
+                } else {
+                    this.style.borderColor = '';
+                }
+            });
+        }
+    }
+});
+</script>

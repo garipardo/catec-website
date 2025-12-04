@@ -1,0 +1,258 @@
+<%- include('../partials/header') %>
+
+<% if (career) { %>
+<!-- Hero Carrera Específica -->
+<section class="hero" style="min-height: 50vh; background: var(--gradient);">
+    <div class="container">
+        <div class="hero-content">
+            <h1><%= career.name %></h1>
+            <p><%= career.description %></p>
+            <div class="hero-buttons">
+                <a href="/inscripciones?carrera=<%= career.id %>" class="btn btn-large">
+                    <i class="fas fa-edit"></i>
+                    Inscribirse en esta Carrera
+                </a>
+                <a href="/carreras" class="btn btn-outline btn-large">
+                    <i class="fas fa-arrow-left"></i>
+                    Ver Todas las Carreras
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Información Detallada de la Carrera -->
+<section class="careers-section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;">
+            <!-- Contenido Principal -->
+            <div>
+                <!-- Descripción General -->
+                <div class="career-card">
+                    <h2>Descripción del Programa</h2>
+                    <p><%= career.description %></p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0;">
+                        <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div style="font-weight: 600;">Duración</div>
+                            <div style="color: var(--text-light);"><%= career.duration %></div>
+                        </div>
+                        
+                        <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div style="font-weight: 600;">Vacantes</div>
+                            <div style="color: var(--text-light);"><%= career.vacancies %> disponibles</div>
+                        </div>
+                        
+                        <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div style="font-weight: 600;">Horario</div>
+                            <div style="color: var(--text-light);"><%= career.schedule %></div>
+                        </div>
+                        
+                        <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div style="font-weight: 600;">Título</div>
+                            <div style="color: var(--text-light);">Licenciatura</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plan de Estudios -->
+                <div class="career-card">
+                    <h2>Plan de Estudios</h2>
+                    <p>Estructura curricular organizada por semestres:</p>
+                    
+                    <div style="margin-top: 2rem;">
+                        <% const semesters = []; %>
+                        <% for (let i = 0; i < career.subjects.length; i += 4) { %>
+                            <% semesters.push(career.subjects.slice(i, i + 4)); %>
+                        <% } %>
+                        
+                        <% semesters.forEach((semester, index) => { %>
+                        <div style="margin-bottom: 2rem;">
+                            <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                                <%= index + 1 %>° Semestre
+                            </h3>
+                            <ul class="career-highlights">
+                                <% semester.forEach(subject => { %>
+                                <li><%= subject %></li>
+                                <% }); %>
+                            </ul>
+                        </div>
+                        <% }); %>
+                    </div>
+                </div>
+
+                <!-- Campo Laboral -->
+                <div class="career-card">
+                    <h2>Campo Laboral</h2>
+                    <p>Nuestros egresados se desempeñan exitosamente en diversas áreas profesionales:</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;">
+                        <ul class="career-highlights">
+                            <li>Empresas de tecnología</li>
+                            <li>Consultoría especializada</li>
+                            <li>Desarrollo de software</li>
+                            <li>Gestión de proyectos TI</li>
+                        </ul>
+                        <ul class="career-highlights">
+                            <li>Investigación y desarrollo</li>
+                            <li>Emprendimiento tecnológico</li>
+                            <li>Docencia universitaria</li>
+                            <li>Auditoría de sistemas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div>
+                <!-- Información de Costos -->
+                <div class="career-card">
+                    <h3>Inversión Educativa</h3>
+                    
+                    <div style="text-align: center; margin: 1.5rem 0;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">
+                            $<%= career.cost.monthly %>
+                        </div>
+                        <div style="color: var(--text-light);">Mensualidad</div>
+                    </div>
+                    
+                    <div style="background: var(--light); padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Inscripción:</span>
+                            <span style="font-weight: 600;">$<%= career.cost.inscription %></span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Seguro estudiantil:</span>
+                            <span style="font-weight: 600;">$150/anual</span>
+                        </div>
+                    </div>
+                    
+                    <a href="/inscripciones?carrera=<%= career.id %>" class="btn" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-edit"></i>
+                        Iniciar Inscripción
+                    </a>
+                </div>
+
+                <!-- Beneficios Exclusivos -->
+                <div class="career-card">
+                    <h3>Beneficios Incluidos</h3>
+                    <ul class="career-highlights">
+                        <% career.highlights.forEach(highlight => { %>
+                        <li><%= highlight %></li>
+                        <% }); %>
+                        <li>Acceso a bolsa de trabajo</li>
+                        <li>Certificaciones internacionales</li>
+                        <li>Talleres de desarrollo profesional</li>
+                    </ul>
+                </div>
+
+                <!-- Contacto Específico -->
+                <div class="career-card">
+                    <h3>¿Más Información?</h3>
+                    <p>Contacta a nuestro coordinador de carrera:</p>
+                    
+                    <div style="margin-top: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <i class="fas fa-user" style="color: var(--primary);"></i>
+                            <span>Coordinador de Carrera</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <i class="fas fa-phone" style="color: var(--primary);"></i>
+                            <span><%= data.contact.phone %> Ext. <%= career.id + 10 %></span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-envelope" style="color: var(--primary);"></i>
+                            <span>coordinacion<%= career.id %>@unex.edu</span>
+                        </div>
+                    </div>
+                    
+                    <a href="/contacto" class="btn btn-secondary" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-envelope"></i>
+                        Enviar Mensaje
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proceso de Admisión Específico -->
+        <div class="career-card mt-2">
+            <h2>Proceso de Admisión para <%= career.name %></h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                <div style="text-align: center;">
+                    <div style="background: var(--gradient); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: 800;">
+                        1
+                    </div>
+                    <h4>Pre-Inscripción en Línea</h4>
+                    <p style="color: var(--text-light);">Completa el formulario de pre-inscripción en nuestro portal</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="background: var(--gradient); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: 800;">
+                        2
+                    </div>
+                    <h4>Entrevista Personal</h4>
+                    <p style="color: var(--text-light);">Agenda y participa en tu entrevista con el coordinador</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="background: var(--gradient); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: 800;">
+                        3
+                    </div>
+                    <h4>Examen de Ubicación</h4>
+                    <p style="color: var(--text-light);">Presenta el examen de conocimientos básicos</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="background: var(--gradient); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: 800;">
+                        4
+                    </div>
+                    <h4>Matrícula Oficial</h4>
+                    <p style="color: var(--text-light);">Completa tu documentación y formaliza tu ingreso</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-2">
+                <a href="/inscripciones?carrera=<%= career.id %>" class="btn btn-large">
+                    <i class="fas fa-play-circle"></i>
+                    Iniciar Mi Proceso de Admisión
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<% } else { %>
+<!-- Carrera no encontrada -->
+<section class="hero" style="min-height: 60vh; background: var(--gradient);">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Carrera No Encontrada</h1>
+            <p>La carrera que buscas no está disponible en este momento.</p>
+            <div class="hero-buttons">
+                <a href="/carreras" class="btn btn-large">
+                    <i class="fas fa-arrow-left"></i>
+                    Ver Todas las Carreras
+                </a>
+                <a href="/" class="btn btn-outline btn-large">
+                    <i class="fas fa-home"></i>
+                    Volver al Inicio
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,223 @@
+<%- include('../partials/header') %>
+
+<!-- Hero Contacto -->
+<section class="hero" style="min-height: 50vh; background: var(--gradient);">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Contáctanos</h1>
+            <p>Estamos aquí para responder todas tus preguntas y ayudarte en tu journey educativo</p>
+        </div>
+    </div>
+</section>
+
+<!-- Información de Contacto y Formulario -->
+<section class="form-section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+            <!-- Información de Contacto -->
+            <div>
+                <div class="career-card">
+                    <div class="form-header" style="text-align: left; margin-bottom: 2rem;">
+                        <h2>Información de <span class="text-primary">Contacto</span></h2>
+                        <p>Múltiples formas de comunicarte con nosotros</p>
+                    </div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 2rem;">
+                        <div class="contact-item" style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div style="background: var(--gradient); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: 0.5rem; color: var(--dark);">Dirección</h4>
+                                <p style="color: var(--text-light); margin: 0;">
+                                    <%= data.contact.address %>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item" style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div style="background: var(--gradient); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: 0.5rem; color: var(--dark);">Teléfonos</h4>
+                                <p style="color: var(--text-light); margin: 0;">
+                                    <strong>Admisiones:</strong> <%= data.contact.phone %><br>
+                                    <strong>Emergencias:</strong> <%= data.contact.emergency %>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item" style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div style="background: var(--gradient); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: 0.5rem; color: var(--dark);">Email</h4>
+                                <p style="color: var(--text-light); margin: 0;">
+                                    <strong>General:</strong> <%= data.contact.email %><br>
+                                    <strong>Admisiones:</strong> <%= data.contact.admissionEmail %>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item" style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div style="background: var(--gradient); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: 0.5rem; color: var(--dark);">Horarios</h4>
+                                <p style="color: var(--text-light); margin: 0;">
+                                    <strong>Administración:</strong> <%= data.schedules.administration.days %> <%= data.schedules.administration.hours %><br>
+                                    <strong>Biblioteca:</strong> <%= data.schedules.library.days %> <%= data.schedules.library.hours %>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mapa -->
+                    <div style="margin-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem; color: var(--dark);">Ubicación en Mapa</h4>
+                        <div style="background: var(--light); height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--text-light); border: 2px dashed var(--border);">
+                            <div style="text-align: center;">
+                                <i class="fas fa-map fa-3x" style="margin-bottom: 1rem;"></i>
+                                <p>Mapa interactivo de la universidad</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Formulario de Contacto -->
+            <div>
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>Envíanos un <span class="text-primary">Mensaje</span></h2>
+                        <p>Completa el formulario y te responderemos a la brevedad</p>
+                    </div>
+                    
+                    <form id="contactForm" method="POST">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="contactName">
+                                    <i class="fas fa-user"></i>
+                                    Nombre Completo *
+                                </label>
+                                <input type="text" id="contactName" name="name" class="form-control" required 
+                                       placeholder="Tu nombre completo">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactEmail">
+                                    <i class="fas fa-envelope"></i>
+                                    Email *
+                                </label>
+                                <input type="email" id="contactEmail" name="email" class="form-control" required 
+                                       placeholder="tu.email@ejemplo.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactPhone">
+                                    <i class="fas fa-phone"></i>
+                                    Teléfono
+                                </label>
+                                <input type="tel" id="contactPhone" name="phone" class="form-control" 
+                                       placeholder="+1 (555) 123-4567">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactType">
+                                    <i class="fas fa-question-circle"></i>
+                                    Tipo de Consulta
+                                </label>
+                                <select id="contactType" name="type" class="form-control form-select">
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="admisiones">Admisiones e Inscripciones</option>
+                                    <option value="academico">Información Académica</option>
+                                    <option value="becas">Becas y Financiamiento</option>
+                                    <option value="general">Consulta General</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactCareer">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    Carrera de Interés
+                                </label>
+                                <select id="contactCareer" name="career" class="form-control form-select">
+                                    <option value="">Selecciona una carrera</option>
+                                    <% data.careers.forEach(career => { %>
+                                    <option value="<%= career.id %>"><%= career.name %></option>
+                                    <% }); %>
+                                    <option value="otro">Otra carrera</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="contactMessage">
+                                    <i class="fas fa-comment"></i>
+                                    Mensaje *
+                                </label>
+                                <textarea id="contactMessage" name="message" class="form-control" required 
+                                          placeholder="Escribe tu mensaje aquí..." 
+                                          rows="6"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width text-center">
+                            <button type="submit" class="btn btn-large" style="min-width: 200px;">
+                                <i class="fas fa-paper-plane"></i>
+                                Enviar Mensaje
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Departamentos de Contacto -->
+        <div class="careers-grid mt-2">
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>Admisiones</h3>
+                <p>Información sobre procesos de inscripción, requisitos y fechas importantes.</p>
+                <ul class="career-highlights">
+                    <li><i class="fas fa-phone"></i> <%= data.contact.phone %></li>
+                    <li><i class="fas fa-envelope"></i> <%= data.contact.admissionEmail %></li>
+                    <li><i class="fas fa-clock"></i> Lunes a Viernes 8:00 AM - 6:00 PM</li>
+                </ul>
+            </div>
+            
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>Servicios Académicos</h3>
+                <p>Consulta sobre planes de estudio, horarios y trámites académicos.</p>
+                <ul class="career-highlights">
+                    <li><i class="fas fa-phone"></i> Ext. 102</li>
+                    <li><i class="fas fa-envelope"></i> academico@unex.edu</li>
+                    <li><i class="fas fa-clock"></i> Lunes a Viernes 8:00 AM - 4:00 PM</li>
+                </ul>
+            </div>
+            
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h3>Financiamiento y Becas</h3>
+                <p>Información sobre programas de becas, financiamiento y pagos.</p>
+                <ul class="career-highlights">
+                    <li><i class="fas fa-phone"></i> Ext. 105</li>
+                    <li><i class="fas fa-envelope"></i> becas@unex.edu</li>
+                    <li><i class="fas fa-clock"></i> Lunes a Viernes 9:00 AM - 3:00 PM</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>

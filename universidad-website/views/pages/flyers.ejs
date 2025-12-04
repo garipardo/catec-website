@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Material Promocional</h1>
+            <p>Descubre nuestras últimas convocatorias, becas y eventos especiales</p>
+        </div>
+    </div>
+</section>
+
+<section class="flyers-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Flyers Promocionales</h2>
+            <p>Mantente informado sobre todas nuestras actividades y oportunidades</p>
+        </div>
+        
+        <div class="flyers-grid">
+            <% data.flyers.forEach(flyer => { %>
+            <div class="flyer-card" data-flyer-id="<%= flyer.id %>">
+                <div class="flyer-image">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <div class="flyer-content">
+                    <h3><%= flyer.title %></h3>
+                    <p><%= flyer.description %></p>
+                    <span class="flyer-date"><%= flyer.date %></span>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <p>¿Necesitas más información? <a href="/contacto" class="btn">Contáctanos</a></p>
+        </div>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>

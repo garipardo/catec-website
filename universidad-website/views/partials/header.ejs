@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <meta name="description" content="Universidad Excelencia - Formando los líderes del mañana con educación de calidad y valores">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Preload -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container"> 
+            <!-- Logo con imagen -->
+            <a href="/" class="logo">
+                <div class="logo-image">
+                    <!-- Puedes reemplazar esto con una imagen real -->
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-content">
+                    <div class="logo-university">Catec</div>
+                    <div class="logo-slogan">donde estudias para trabajar</div>
+                </div>
+            </a>
+
+            <!-- Navegación Principal -->
+            <nav class="nav-primary">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="/" class="nav-link <%= activePage === 'home' ? 'active' : '' %>">
+                            <i class="fas fa-home"></i>
+                            Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/nosotros" class="nav-link <%= activePage === 'about' ? 'active' : '' %>">
+                            <i class="fas fa-university"></i>
+                            Nosotros
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/carreras" class="nav-link <%= activePage === 'careers' ? 'active' : '' %>">
+                            <i class="fas fa-graduation-cap"></i>
+                            Carreras
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/inscripciones" class="nav-link <%= activePage === 'inscriptions' ? 'active' : '' %>">
+                            <i class="fas fa-edit"></i>
+                            Inscripciones
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/horarios" class="nav-link <%= activePage === 'schedules' ? 'active' : '' %>">
+                            <i class="fas fa-clock"></i>
+                            Horarios
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/flyers" class="nav-link <%= activePage === 'flyers' ? 'active' : '' %>">
+                            <i class="fas fa-bullhorn"></i>
+                            Flyers
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/contacto" class="nav-link <%= activePage === 'contact' ? 'active' : '' %>">
+                            <i class="fas fa-envelope"></i>
+                            Contacto
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Botón de Inscripción -->
+                <div class="nav-cta">
+                    <a href="/inscripciones" class="btn btn-secondary">
+                        <i class="fas fa-user-plus"></i>
+                        Inscribirse
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Botón Menú Móvil -->
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>

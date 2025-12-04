@@ -1,0 +1,115 @@
+<%- include('../partials/header') %>
+
+<!-- Hero Carreras -->
+<section class="hero" style="min-height: 60vh; background: var(--gradient);">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Nuestras Carreras Universitarias</h1>
+            <p>Descubre todos nuestros programas académicos diseñados para el éxito profesional</p>
+        </div>
+    </div>
+</section>
+
+<!-- Lista Completa de Carreras -->
+<section class="careers-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Oferta <span class="text-primary">Académica</span></h2>
+            <p>Selecciona la carrera que se adapte a tus intereses y objetivos profesionales</p>
+        </div>
+        
+        <div class="careers-grid">
+            <% data.careers.forEach(career => { %>
+            <div class="career-card" data-career-id="<%= career.id %>">
+                <div class="career-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                
+                <h3><%= career.name %></h3>
+                <p class="description"><%= career.description %></p>
+                
+                <div class="career-meta">
+                    <div class="career-duration">
+                        <i class="fas fa-clock"></i>
+                        <%= career.duration %>
+                    </div>
+                    <div class="career-vacancies">
+                        <i class="fas fa-users"></i>
+                        <%= career.vacancies %> vacantes
+                    </div>
+                </div>
+                
+                <div class="career-meta">
+                    <div class="career-schedule">
+                        <i class="fas fa-calendar-alt"></i>
+                        <%= career.schedule %>
+                    </div>
+                </div>
+                
+                <ul class="career-highlights">
+                    <% career.highlights.forEach(highlight => { %>
+                    <li><%= highlight %></li>
+                    <% }); %>
+                </ul>
+                
+                <div class="career-cost">
+                    <span class="cost-amount">$<%= career.cost.monthly %>/mes</span>
+                    <span class="cost-label">Inscripción: $<%= career.cost.inscription %></span>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <a href="/carrera/<%= career.id %>" class="btn" style="flex: 2;">
+                        <i class="fas fa-info-circle"></i>
+                        Ver Detalles Completos
+                    </a>
+                    <a href="/inscripciones?carrera=<%= career.id %>" class="btn btn-secondary" style="flex: 1;">
+                        <i class="fas fa-edit"></i>
+                        Inscribirse
+                    </a>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+        
+        <!-- Información Adicional -->
+        <div class="careers-grid mt-2">
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h3>Programas de Becas</h3>
+                <p>Ofrecemos diversos programas de becas para estudiantes con excelencia académica, situación económica especial o talentos deportivos.</p>
+                <ul class="career-highlights">
+                    <li>Beca por excelencia académica</li>
+                    <li>Beca por situación económica</li>
+                    <li>Beca deportiva y cultural</li>
+                    <li>Beca para hijos de egresados</li>
+                </ul>
+                <a href="/contacto" class="btn" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-info-circle"></i>
+                    Solicitar Información de Becas
+                </a>
+            </div>
+            
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Proceso de Admisión</h3>
+                <p>Conoce los pasos para formar parte de nuestra comunidad universitaria y los requisitos necesarios para tu inscripción.</p>
+                <ul class="career-highlights">
+                    <li>Solicitud de admisión en línea</li>
+                    <li>Entrevista personal</li>
+                    <li>Documentación requerida</li>
+                    <li>Exámenes de ubicación</li>
+                </ul>
+                <a href="/inscripciones" class="btn" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-clipboard-list"></i>
+                    Ver Proceso Completo
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>

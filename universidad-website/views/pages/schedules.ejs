@@ -1,0 +1,203 @@
+<%- include('../partials/header') %>
+
+<!-- Hero Horarios -->
+<section class="hero" style="min-height: 50vh; background: var(--gradient);">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Horarios y Contacto</h1>
+            <p>Información actualizada sobre horarios de clases, atención y servicios</p>
+        </div>
+    </div>
+</section>
+
+<!-- Horarios de Clases -->
+<section class="careers-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Horarios de <span class="text-primary">Clases</span></h2>
+            <p>Planifica tu tiempo con nuestros horarios académicos organizados</p>
+        </div>
+
+        <div class="careers-grid">
+            <% data.careers.forEach(career => { %>
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3><%= career.name %></h3>
+                <p><%= career.description %></p>
+                
+                <div class="career-meta">
+                    <div class="career-duration">
+                        <i class="fas fa-clock"></i>
+                        <%= career.schedule %>
+                    </div>
+                    <div class="career-vacancies">
+                        <i class="fas fa-users"></i>
+                        <%= career.vacancies %> vacantes
+                    </div>
+                </div>
+
+                <div style="background: var(--light); padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--dark);">Horario Detallado:</h4>
+                    <ul style="color: var(--text); margin: 0; padding-left: 1.2rem;">
+                        <li><strong>Turno:</strong> <%= career.schedule.includes('Matutino') ? 'Matutino' : 'Vespertino' %></li>
+                        <li><strong>Días:</strong> Lunes a Viernes</li>
+                        <li><strong>Duración:</strong> <%= career.duration %></li>
+                    </ul>
+                </div>
+
+                <a href="/carrera/<%= career.id %>" class="btn" style="width: 100%;">
+                    <i class="fas fa-info-circle"></i>
+                    Ver Plan de Estudios Completo
+                </a>
+            </div>
+            <% }); %>
+        </div>
+    </div>
+</section>
+
+<!-- Horarios de Atención -->
+<section class="careers-section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Horarios de <span class="text-primary">Atención</span></h2>
+            <p>Conoce los horarios de nuestros diferentes departamentos y servicios</p>
+        </div>
+
+        <div class="careers-grid">
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3>Administración Central</h3>
+                <p>Oficinas administrativas y rectoría</p>
+                <ul class="career-highlights">
+                    <li><strong>Lunes a Viernes:</strong> <%= data.schedules.administration.hours %></li>
+                    <li><strong>Sábados:</strong> <%= data.schedules.administration.saturday %></li>
+                    <li><strong>Teléfono:</strong> <%= data.contact.phone %></li>
+                    <li><strong>Email:</strong> <%= data.contact.email %></li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>Admisiones</h3>
+                <p>Información sobre inscripciones y procesos de admisión</p>
+                <ul class="career-highlights">
+                    <li><strong>Lunes a Viernes:</strong> 8:00 AM - 6:00 PM</li>
+                    <li><strong>Sábados:</strong> 9:00 AM - 1:00 PM</li>
+                    <li><strong>Teléfono:</strong> <%= data.contact.phone %> Ext. 101</li>
+                    <li><strong>Email:</strong> <%= data.contact.admissionEmail %></li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>Biblioteca</h3>
+                <p>Servicios de consulta, préstamo y estudio</p>
+                <ul class="career-highlights">
+                    <li><strong><%= data.schedules.library.days %>:</strong> <%= data.schedules.library.hours %></li>
+                    <li><strong>Préstamo interno:</strong> 7:00 AM - 9:00 PM</li>
+                    <li><strong>Préstamo externo:</strong> 8:00 AM - 8:00 PM</li>
+                    <li><strong>Teléfono:</strong> <%= data.contact.phone %> Ext. 201</li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h3>Financiamiento y Becas</h3>
+                <p>Información sobre programas de apoyo económico</p>
+                <ul class="career-highlights">
+                    <li><strong>Lunes a Viernes:</strong> 9:00 AM - 3:00 PM</li>
+                    <li><strong>Asesoría personalizada:</strong> Con cita previa</li>
+                    <li><strong>Teléfono:</strong> <%= data.contact.phone %> Ext. 105</li>
+                    <li><strong>Email:</strong> becas@unex.edu</li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Servicios Médicos</h3>
+                <p>Atención médica para estudiantes y personal</p>
+                <ul class="career-highlights">
+                    <li><strong>Lunes a Viernes:</strong> 8:00 AM - 4:00 PM</li>
+                    <li><strong>Emergencias:</strong> 24/7</li>
+                    <li><strong>Teléfono emergencias:</strong> <%= data.contact.emergency %></li>
+                    <li><strong>Enfermería:</strong> <%= data.contact.phone %> Ext. 301</li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <div class="career-icon">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <h3>Instalaciones Deportivas</h3>
+                <p>Gimnasio, canchas y áreas recreativas</p>
+                <ul class="career-highlights">
+                    <li><strong>Lunes a Viernes:</strong> 6:00 AM - 10:00 PM</li>
+                    <li><strong>Sábados y Domingos:</strong> 7:00 AM - 8:00 PM</li>
+                    <li><strong>Clases dirigidas:</strong> Consultar horarios</li>
+                    <li><strong>Teléfono:</strong> <%= data.contact.phone %> Ext. 401</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Calendario Académico -->
+<section class="careers-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Calendario <span class="text-primary">Académico</span></h2>
+            <p>Fechas importantes del ciclo escolar 2024</p>
+        </div>
+
+        <div class="careers-grid">
+            <div class="career-card">
+                <h3>Primer Semestre 2024</h3>
+                <ul class="career-highlights">
+                    <li><strong>Inscripciones:</strong> 15 Enero - 15 Febrero</li>
+                    <li><strong>Inicio de clases:</strong> 19 Febrero</li>
+                    <li><strong>Exámenes parciales:</strong> 15-19 Abril</li>
+                    <li><strong>Vacaciones de primavera:</strong> 22-26 Abril</li>
+                    <li><strong>Exámenes finales:</strong> 17-21 Junio</li>
+                    <li><strong>Fin de semestre:</strong> 28 Junio</li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <h3>Segundo Semestre 2024</h3>
+                <ul class="career-highlights">
+                    <li><strong>Inscripciones:</strong> 1-31 Julio</li>
+                    <li><strong>Inicio de clases:</strong> 5 Agosto</li>
+                    <li><strong>Exámenes parciales:</strong> 7-11 Octubre</li>
+                    <li><strong>Día del estudiante:</strong> 23 Octubre</li>
+                    <li><strong>Exámenes finales:</strong> 2-6 Diciembre</li>
+                    <li><strong>Fin de semestre:</strong> 13 Diciembre</li>
+                </ul>
+            </div>
+
+            <div class="career-card">
+                <h3>Periodos Especiales</h3>
+                <ul class="career-highlights">
+                    <li><strong>Curso de verano:</strong> 1-26 Julio</li>
+                    <li><strong>Periodo intersemestral:</strong> 1-31 Julio</li>
+                    <li><strong>Curso de regularización:</strong> 8-19 Enero 2025</li>
+                    <li><strong>Exámenes extraordinarios:</strong> 20-24 Enero 2025</li>
+                    <li><strong>Diplomado de titulación:</strong> Febrero 2025</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>
